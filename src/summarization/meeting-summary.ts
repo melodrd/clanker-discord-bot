@@ -2,6 +2,10 @@ import { env } from "../config/env.js";
 import { log } from "../utils/log.js";
 import { MEETING_SUMMARY_SYSTEM_PROMPT } from "./meeting-summary-prompt.js";
 import { createOpenRouterChatCompletion } from "./openrouter.js";
+import {
+  hasSummaryHeading,
+  sanitizeSummaryMarkdown,
+} from "./sanitize-summary.js";
 
 export type MeetingSummaryInput = {
   sessionId: string;
@@ -55,13 +59,30 @@ export async function createMeetingSummary(
   }
 
   try {
-    const markdown = await createOpenRouterChatCompletion({
+    const rawMarkdown = await createOpenRouterChatCompletion({
       sessionId: input.sessionId,
       messages: [
         { role: "system", content: MEETING_SUMMARY_SYSTEM_PROMPT },
         { role: "user", content: input.transcriptMarkdown },
       ],
     });
+
+    const markdown = sanitizeSummaryMarkdown(rawMarkdown);
+
+    if (markdown !== rawMarkdown) {
+      log.warn("summary.sanitized", {
+        sessionId: input.sessionId,
+        removedCharacters: rawMarkdown.length - markdown.length,
+      });
+    }
+
+    if (!hasSummaryHeading(markdown)) {
+      log.warn("summary.missing_heading", {
+        sessionId: input.sessionId,
+        summaryLength: markdown.length,
+        summaryPreview: markdown.slice(0, 200),
+      });
+    }
 
     log.info("summary.created", {
       sessionId: input.sessionId,

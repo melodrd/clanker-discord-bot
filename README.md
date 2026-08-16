@@ -72,7 +72,7 @@ Optional environment variables:
 - `DATABASE_PATH` - defaults to `./data/clanker.sqlite`
 - `RECORDINGS_DIR` - defaults to `./recordings`
 - `OPENROUTER_API_KEY` - leave blank to disable meeting summaries
-- `OPENROUTER_MODEL` - comma-separated model retry order; defaults to `openrouter/free, tencent/hy3:free, openai/gpt-oss-20b:free, poolside/laguna-m.1:free`
+- `OPENROUTER_MODEL` - comma-separated model retry order; defaults to `openrouter/free`
 - `OPENROUTER_TIMEOUT_MS` - defaults to `300000`
 - `OPENROUTER_MAX_TOKENS` - defaults to `8000`
 - `OPENROUTER_TEMPERATURE` - defaults to `0.2`

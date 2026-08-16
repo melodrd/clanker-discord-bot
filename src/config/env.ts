@@ -5,12 +5,7 @@ config();
 
 const maxTimerDelayMs = 2_147_483_647;
 
-const defaultOpenRouterModels = [
-  "openrouter/free",
-  "tencent/hy3:free",
-  "openai/gpt-oss-20b:free",
-  "poolside/laguna-m.1:free",
-] as const;
+const defaultOpenRouterModels = ["openrouter/free"] as const;
 
 const botRequiredEnvVars = [
   "DISCORD_TOKEN",
